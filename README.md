@@ -39,7 +39,9 @@ julia> Cozip.cozip_version()
 
 ## For maintainers
 
-New versions are registered with [LocalRegistry.jl](https://github.com/GunnarFarneback/LocalRegistry.jl) from each source repository.
+The [Register](.github/workflows/register.yml) workflow checks `GeoZL` and `Rumi` releases every 15 minutes. It tests a Julia install before pushing a new version here. Run it from the Actions tab to check sooner.
+
+Register `Cozip` and `Taco` by hand from their source repositories with [LocalRegistry.jl](https://github.com/GunnarFarneback/LocalRegistry.jl).
 
 | Package | Julia project path |
 | ------- | ------------------ |
