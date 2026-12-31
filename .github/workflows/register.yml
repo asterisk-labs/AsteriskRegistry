@@ -1,9 +1,10 @@
 name: Register
 
+# The release jobs start this workflow. The schedule catches a release that could not.
 on:
-  schedule:
-    - cron: '3-59/15 * * * *'
   workflow_dispatch:
+  schedule:
+    - cron: '23 */4 * * *'
 
 permissions:
   contents: read
