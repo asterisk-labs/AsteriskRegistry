@@ -22,8 +22,9 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - { package: GeoZL, repository: asterisk-labs/geozl }
-          - { package: Rumi, repository: asterisk-labs/rumi }
+          - { package: GeoZL, repository: asterisk-labs/geozl, path: bindings/julia }
+          - { package: Rumi, repository: asterisk-labs/rumi, path: bindings/julia }
+          - { package: Taco, repository: asterisk-labs/taco, path: julia, test: 'Taco.read("package/core/tests/data/taco_flat.zip")' }
     env:
       PACKAGE: ${{ matrix.package }}
     steps:
@@ -67,7 +68,7 @@ jobs:
             Pkg.add(name = "LocalRegistry", version = "0.5.7")
             using LocalRegistry
             register(ARGS[1]; registry = ARGS[2], commit = false)' \
-            "$PWD/package/bindings/julia" "$PWD/registry"
+            "$PWD/package/${{ matrix.path }}" "$PWD/registry"
           cd registry
           sed -i "/\[\`$PACKAGE\`\]/ s/\`[0-9][0-9.]*\`/\`$VERSION\`/" README.md
           git add -A
@@ -75,11 +76,12 @@ jobs:
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -m "add $PACKAGE $VERSION"
 
-      # Loading the package downloads its library from the release.
+      # GeoZL and Rumi load their native library with the package, Taco at its first read.
       - name: Test Julia install
         if: env.VERSION
         env:
           JULIA_DEPOT_PATH: '${{ runner.temp }}/depot:'
+          TEST: ${{ matrix.test }}
         run: |
           julia -e '
             using Pkg
@@ -87,7 +89,7 @@ jobs:
             Pkg.Registry.add(url = ARGS[1])
             Pkg.add(name = ARGS[2], version = ARGS[3])' \
             "$PWD/registry" "$PACKAGE" "$VERSION"
-          julia -e "using $PACKAGE"
+          julia -e "using $PACKAGE; $TEST"
 
       - name: Push registry update
         if: env.VERSION

@@ -39,9 +39,9 @@ julia> Cozip.cozip_version()
 
 ## For maintainers
 
-The [Register](.github/workflows/register.yml) workflow checks `GeoZL` and `Rumi` releases every 15 minutes. It tests a Julia install before pushing a new version here. Run it from the Actions tab to check sooner.
+The [Register](.github/workflows/register.yml) workflow checks `GeoZL`, `Rumi` and `Taco` releases every 15 minutes. It tests a Julia install before pushing a new version here. Run it from the Actions tab to check sooner.
 
-Register `Cozip` and `Taco` by hand from their source repositories with [LocalRegistry.jl](https://github.com/GunnarFarneback/LocalRegistry.jl).
+Register `Cozip` by hand from its source repository with [LocalRegistry.jl](https://github.com/GunnarFarneback/LocalRegistry.jl).
 
 | Package | Julia project path |
 | ------- | ------------------ |
